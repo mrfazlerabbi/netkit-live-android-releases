@@ -287,8 +287,8 @@ html.lenis,html.lenis body{height:auto}
 
 <style>
 /* professional section rhythm: clear breathing room between every section */
-main section{margin-top:clamp(64px,9vw,104px)}
-main section:first-of-type{margin-top:0}
+.wrap>section{margin-top:clamp(72px,9vw,112px)}
+
 .hero{padding-bottom:8px}
 .marquee{margin:44px 0 0}
 .livecheck{margin-top:clamp(40px,6vw,64px)}
@@ -299,10 +299,12 @@ section .sub{color:var(--muted);margin-top:12px;max-width:640px;line-height:1.6}
 .shots-head{margin-top:clamp(64px,9vw,104px)}
 .shots{padding-top:30px}
 #download .download{margin-top:0}
+.download .eyebrow{justify-content:center}
+.download .eyebrow::after{display:none}
 .faq details:first-of-type{margin-top:26px}
 footer{margin-top:clamp(64px,9vw,96px)}
 @media(max-width:560px){
-  main section{margin-top:56px}
+  .wrap>section{margin-top:60px}
   .marquee{margin-top:32px}
   .livecheck{margin-top:36px}
   footer{margin-top:56px}
