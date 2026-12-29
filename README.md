@@ -10,9 +10,9 @@ A free Android network-diagnostics app — real-time connection monitor plus a f
 toolkit: speed & BDIX testing, Wi-Fi spectrum analysis, DNS benchmarking, CGNAT
 detection, LAN scanning with topology mapping, and one-tap health checks.
 
-[![Download APK](https://img.shields.io/badge/Download-NetKit_Live_v2.0-C6F432?style=for-the-badge&logo=android&logoColor=black)](https://mrfazlerabbi.github.io/netkit-live-android-releases/netkit-live.apk)
+[![Download APK](https://img.shields.io/badge/Download-NetKit_Live_v1.0-C6F432?style=for-the-badge&logo=android&logoColor=black)](https://mrfazlerabbi.github.io/netkit-live-android-releases/netkit-live.apk)
 
-**Version 2.0** · Android 8.0+ · Free · No ads · Direct download, no waiting
+**Version 1.0** · Android 8.0+ · Free · No ads · Direct download, no waiting
 
 🌐 Website: https://mrfazlerabbi.github.io/netkit-live-android-releases/
 
@@ -55,7 +55,7 @@ detection, LAN scanning with topology mapping, and one-tap health checks.
 
 ## Download & Install
 
-1. Tap **[Download NetKit Live v2.0](https://mrfazlerabbi.github.io/netkit-live-android-releases/netkit-live.apk)** (or open the [website](https://mrfazlerabbi.github.io/netkit-live-android-releases/)).
+1. Tap **[Download NetKit Live v1.0](https://mrfazlerabbi.github.io/netkit-live-android-releases/netkit-live.apk)** (or open the [website](https://mrfazlerabbi.github.io/netkit-live-android-releases/)).
 2. Open the downloaded `netkit-live.apk`.
 3. If Android asks, allow **Install unknown apps** for your browser/file manager — normal for APKs outside the Play Store.
 4. Install and open. Done.
@@ -91,6 +91,6 @@ detection, LAN scanning with topology mapping, and one-tap health checks.
 
 <div align="center">
 
-NetKit Live · Package `netkitlive.mrfalcon` · Version 2.0 (20)
+NetKit Live · Package `com.mrfazlerabbi.netkitlive` · Version 1.0 (1)
 
 </div>

@@ -311,6 +311,37 @@ footer{margin-top:clamp(64px,9vw,96px)}
   .shots-head{margin-top:56px}
 }
 </style>
+
+<style>
+/* premium gradient pass — dark and light */
+:root{--grad:linear-gradient(120deg,#C6F432,#2EE682 45%,#38BDF8);--glow1:rgba(198,244,50,.16);--glow2:rgba(56,189,248,.13);--glow3:rgba(167,139,250,.10)}
+html[data-theme="light"]{--grad:linear-gradient(120deg,#0B6B3A,#0E8A49 45%,#0369A1);--glow1:rgba(198,244,50,.35);--glow2:rgba(56,189,248,.22);--glow3:rgba(255,196,40,.20)}
+body{background:
+  radial-gradient(1000px 520px at 88% -140px,var(--glow1),transparent 62%),
+  radial-gradient(820px 480px at -12% 26%,var(--glow2),transparent 62%),
+  radial-gradient(760px 520px at 108% 68%,var(--glow3),transparent 64%),
+  linear-gradient(var(--grid) 1px,transparent 1px),
+  linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+  var(--bg);
+  background-size:auto,auto,auto,56px 56px,56px 56px,auto}
+.hero h1 .accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{background:var(--grad);border-color:transparent;color:#10160A;box-shadow:0 10px 26px rgba(46,230,130,.22)}
+html[data-theme="light"] .btn{background:linear-gradient(120deg,#C6F432,#7ED957 55%,#38BDF8);color:#10160A}
+.btn.ghost{background:transparent;box-shadow:none}
+.panel,.livecheck,.download{position:relative;border:1px solid transparent;background:linear-gradient(var(--raised),var(--surface)) padding-box,var(--grad) border-box}
+.download{background:radial-gradient(620px 300px at 50% -60px,var(--glow1),transparent 65%),radial-gradient(520px 280px at 92% 110%,var(--glow2),transparent 65%),linear-gradient(var(--raised),var(--surface)) padding-box,var(--grad) border-box}
+.card{background:linear-gradient(160deg,var(--raised),var(--surface) 55%)}
+.card::before{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.28}
+.grid .card:nth-child(3n+2)::before{background:linear-gradient(120deg,#38BDF8,#A78BFA);-webkit-background-clip:text;background-clip:text}
+.grid .card:nth-child(3n)::before{background:linear-gradient(120deg,#FFC428,#FF8A5C);-webkit-background-clip:text;background-clip:text}
+.marquee{border:1px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--grad) border-box}
+section .eyebrow::after{background:var(--grad)}
+.tile{background:linear-gradient(160deg,var(--raised),var(--inset))}
+.ping-now{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.phone{border:1px solid transparent;background:linear-gradient(#05070a,#05070a) padding-box,var(--grad) border-box}
+details{background:linear-gradient(160deg,var(--raised),var(--surface) 60%)}
+.strip{border-bottom:1px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--grad) border-box;border-left:0;border-right:0;border-top:0}
+</style>
 </head>
 <body>
 
@@ -334,7 +365,7 @@ footer{margin-top:clamp(64px,9vw,96px)}
       <a class="btn ghost" href="#features">See the toolkit</a>
     </div>
     <div class="badges">
-      <span class="badge">Version <b>2.0</b></span>
+      <span class="badge">Version <b>1.0</b></span>
       <span class="badge">Android <b>8.0+</b></span>
       <span class="badge"><b>Free</b> · No ads</span>
       <span class="badge">Direct download, <b>no waiting</b></span>
@@ -418,19 +449,19 @@ footer{margin-top:clamp(64px,9vw,96px)}
 </div>
 <div class="shots">
   <figure class="shot">
-    <div class="phone" data-dark="screenshots/live.png" data-light="screenshots/live.png"><img src="screenshots/live.png" data-dark="screenshots/live.png" data-light="screenshots/live.png" alt="NetKit Live — Live screen with health score and Live Path" loading="lazy"></div>
+    <div class="phone" data-dark="screenshots/live-dark.png" data-light="screenshots/live-light.png"><img src="screenshots/live-dark.png" data-dark="screenshots/live-dark.png" data-light="screenshots/live-light.png" alt="NetKit Live — Live screen with health score and Live Path" loading="lazy"></div>
     <figcaption><span class="num">01 · Live</span><span class="cap">Health at a glance</span><span class="sub">Score, Live Path and latency, updating in real time.</span></figcaption>
   </figure>
   <figure class="shot">
-    <div class="phone" data-dark="screenshots/tools.png" data-light="screenshots/tools.png"><img src="screenshots/tools.png" data-dark="screenshots/tools.png" data-light="screenshots/tools.png" alt="NetKit Live — Tools screen" loading="lazy"></div>
+    <div class="phone" data-dark="screenshots/tools-dark.png" data-light="screenshots/tools-light.png"><img src="screenshots/tools-dark.png" data-dark="screenshots/tools-dark.png" data-light="screenshots/tools-light.png" alt="NetKit Live — Tools screen" loading="lazy"></div>
     <figcaption><span class="num">02 · Tools</span><span class="cap">A full toolkit</span><span class="sub">Speed, Wi-Fi, DNS, CGNAT, LAN scan and more.</span></figcaption>
   </figure>
   <figure class="shot">
-    <div class="phone" data-dark="screenshots/speed-bdix.png" data-light="screenshots/speed-bdix.png"><img src="screenshots/speed-bdix.png" data-dark="screenshots/speed-bdix.png" data-light="screenshots/speed-bdix.png" alt="NetKit Live — Speed and BDIX test" loading="lazy"></div>
+    <div class="phone" data-dark="screenshots/speed-bdix-dark.png" data-light="screenshots/speed-bdix-light.png"><img src="screenshots/speed-bdix-dark.png" data-dark="screenshots/speed-bdix-dark.png" data-light="screenshots/speed-bdix-light.png" alt="NetKit Live — Speed and BDIX test" loading="lazy"></div>
     <figcaption><span class="num">03 · Speed &amp; BDIX</span><span class="cap">Honest speed tests</span><span class="sub">Download, upload and BDIX peering, measured live.</span></figcaption>
   </figure>
   <figure class="shot">
-    <div class="phone" data-dark="screenshots/settings.png" data-light="screenshots/settings.png"><img src="screenshots/settings.png" data-dark="screenshots/settings.png" data-light="screenshots/settings.png" alt="NetKit Live — Settings screen" loading="lazy"></div>
+    <div class="phone" data-dark="screenshots/settings-dark.png" data-light="screenshots/settings-light.png"><img src="screenshots/settings-dark.png" data-dark="screenshots/settings-dark.png" data-light="screenshots/settings-light.png" alt="NetKit Live — Settings screen" loading="lazy"></div>
     <figcaption><span class="num">04 · Settings</span><span class="cap">Yours to tune</span><span class="sub">Themes, units and preferences, grouped cleanly.</span></figcaption>
   </figure>
 </div>
@@ -459,13 +490,13 @@ footer{margin-top:clamp(64px,9vw,96px)}
 <section id="download">
   <div class="download">
     <p class="eyebrow">Direct APK</p>
-    <h2>Download NetKit Live v2.0</h2>
+    <h2>Download NetKit Live v1.0</h2>
     <p>Free, ad-free, direct APK. The download starts only when you tap the button — no countdown, no waiting page.</p>
-    <a class="btn" href="netkit-live.apk">Download v2.0</a>
+    <a class="btn" href="netkit-live.apk">Download v1.0</a>
     <div class="facts">
-      <span><b>2.0</b>Latest version</span>
+      <span><b>1.0</b>Latest version</span>
       <span><b>Android 8.0+</b>Required</span>
-      <span><b>netkitlive.mrfalcon</b>Package</span>
+      <span><b>com.mrfazlerabbi.netkitlive</b>Package</span>
     </div>
   </div>
 </section>
