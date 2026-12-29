@@ -133,6 +133,29 @@ a{color:var(--lime);text-decoration:none}
 @keyframes pingZ{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 #pingBuddy.sleepy .eye{transform:scaleY(.12)}
 @media(hover:none),(prefers-reduced-motion:reduce){#pingBuddy{display:none}}
+
+/* motion */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.panel{animation:panelFloat 7s ease-in-out infinite}
+@keyframes panelFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.spark polyline{stroke-dasharray:520;stroke-dashoffset:520;animation:sparkDraw 2.4s ease .3s forwards}
+@keyframes sparkDraw{to{stroke-dashoffset:0}}
+.ring-fg{stroke-dasharray:326.7;stroke-dashoffset:326.7;animation:ringDraw 1.8s cubic-bezier(.22,1,.36,1) .2s forwards}
+@keyframes ringDraw{to{stroke-dashoffset:26}}
+.hero h1 .accent{background:linear-gradient(90deg,var(--lime),var(--good),var(--cyan),var(--lime));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:accentFlow 6s linear infinite}
+@keyframes accentFlow{to{background-position:220% 0}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:btnShine 3.6s ease-in-out infinite}
+@keyframes btnShine{0%,55%{left:-80%}85%,100%{left:130%}}
+.card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 36px var(--shadow)}
+.path .node .dot{animation:nodePulse 2s ease-in-out infinite}
+.path .node:nth-child(3) .dot{animation-delay:.35s}
+.path .node:nth-child(5) .dot{animation-delay:.7s}
+.path .node:nth-child(7) .dot{animation-delay:1.05s}
+@keyframes nodePulse{0%,100%{box-shadow:0 0 0 0 rgba(46,230,130,.45)}50%{box-shadow:0 0 0 7px rgba(46,230,130,0)}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.panel,.spark polyline,.ring-fg,.hero h1 .accent,.btn::after,.path .node .dot{animation:none}.spark polyline,.ring-fg{stroke-dashoffset:0}}
 @media(max-width:860px){.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 4px 36px}.shot{flex:0 0 68%;scroll-snap-align:center}.shot:nth-child(even){transform:none}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}
 .card:hover{border-color:var(--faint);transform:translateY(-2px)}
@@ -182,7 +205,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);f
 <header class="hero">
   <div>
     <p class="eyebrow">Network diagnostics · Android</p>
-    <h1>Your network, <span>live and honest.</span></h1>
+    <h1>Your network, <span class="accent">live and honest.</span></h1>
     <p class="lead">NetKit Live watches your connection the way the app shows it — health score, Live Path, latency — and packs a full toolkit behind it: speed &amp; BDIX testing, Wi-Fi spectrum, DNS benchmark, CGNAT check and LAN scanning.</p>
     <div class="actions">
       <a class="btn" href="netkit-live.apk">Download APK</a>
@@ -486,6 +509,17 @@ footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);f
     }
     requestAnimationFrame(loop);
   })();
+})();
+</script>
+<script>
+(function(){
+  var els=document.querySelectorAll('.livecheck,.shots-head,.shot,.card,.download,.faq details,.panel');
+  els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=((i%4)*90)+'ms';});
+  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.12});
+  els.forEach(function(el){io.observe(el);});
 })();
 </script>
 </body>
