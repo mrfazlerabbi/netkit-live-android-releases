@@ -275,6 +275,15 @@ body::before{display:none}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 </style>
+
+<style>
+/* toolkit cards: proper grid with gaps */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;align-items:stretch}
+.grid .card{height:100%}
+#features .sub{margin-top:10px;max-width:640px}
+@media(max-width:860px){.grid{grid-template-columns:1fr 1fr;gap:14px}}
+@media(max-width:560px){.grid{grid-template-columns:1fr;gap:12px}}
+</style>
 </head>
 <body>
 
