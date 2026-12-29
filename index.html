@@ -719,8 +719,20 @@ setInterval(function(){if(document.hidden||paused)return;if(g.scrollLeft+g.clien
 @keyframes legstep{from{transform:translateY(0)}to{transform:translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.catwalk{display:none}}
 </style>
-<a class="profilechip" href="https://github.com/mrfazlerabbi" target="_blank" rel="noopener"><img src="https://github.com/mrfazlerabbi.png" alt="mrfazlerabbi"><span>mrfazlerabbi<small>Developer · Ad-free, always</small></span></a>
-<a class="chatfab" href="https://github.com/mrfazlerabbi/netkit-live-android-releases/issues" target="_blank" rel="noopener" aria-label="Chat / report an issue"><svg viewBox="0 0 24 24" fill="none" stroke="#0f1316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></a>
-<svg class="catwalk" viewBox="0 0 64 48" aria-hidden="true"><g fill="#2ee682"><path class="tail" d="M10 34 Q2 26 6 16" stroke="#2ee682" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="32" rx="17" ry="10"/><circle cx="47" cy="24" r="9"/><path d="M41 18 L40 10 L47 15 Z"/><path d="M50 16 L54 9 L56 17 Z"/><rect class="leg" x="20" y="39" width="4" height="8" rx="2"/><rect class="leg" x="36" y="39" width="4" height="8" rx="2"/></g><circle cx="50" cy="23" r="1.6" fill="#0f1316"/></svg>
+<style>
+.supportwrap{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.supportbubble{position:relative;max-width:270px;background:#fff8ec;color:#17130c;border:3px solid #17130c;border-radius:22px;box-shadow:7px 7px 0 #17130c;padding:18px 20px;font-size:1.02rem;line-height:1.45;font-weight:600;text-decoration:none}
+.supportbubble .cat{position:absolute;top:-38px;left:50%;transform:translateX(-50%);width:44px;animation:catbob 2.2s ease-in-out infinite}
+.supportbubble .heart{position:absolute;top:-24px;left:calc(50% + 26px);color:#f7a8b8;font-size:15px;animation:catbob 2.2s ease-in-out infinite reverse}
+@keyframes catbob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
+.profilelogo{width:74px;height:74px;border-radius:50%;border:4px solid #17130c;box-shadow:5px 5px 0 #17130c;overflow:hidden;display:block;background:#fff}
+.profilelogo img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:640px){.supportbubble{max-width:210px;font-size:.92rem}.profilelogo{width:60px;height:60px}}
+@media(prefers-reduced-motion:reduce){.supportbubble .cat,.supportbubble .heart{animation:none}}
+</style>
+<div class="supportwrap">
+<a class="supportbubble" href="https://github.com/mrfazlerabbi/netkit-live-android-releases" target="_blank" rel="noopener"><svg class="cat" viewBox="0 0 64 52" aria-hidden="true"><g fill="#fff" stroke="#17130c" stroke-width="2.5"><path d="M32 4 q3 8 0 12 q-3-4 0-12"/><ellipse cx="32" cy="34" rx="17" ry="14"/><path d="M20 26 L17 14 L27 21 Z"/><path d="M44 26 L47 14 L37 21 Z"/></g><circle cx="26" cy="33" r="1.8" fill="#17130c"/><circle cx="38" cy="33" r="1.8" fill="#17130c"/><path d="M29 39 q3 2 6 0" stroke="#17130c" fill="none" stroke-width="2" stroke-linecap="round"/><circle cx="21" cy="38" r="3" fill="#f7a8b8" opacity=".7"/><circle cx="43" cy="38" r="3" fill="#f7a8b8" opacity=".7"/></svg><span class="heart">&#10084;</span>Hi! If you love NetKit Live, consider supporting my work!</a>
+<a class="profilelogo" href="https://github.com/mrfazlerabbi" target="_blank" rel="noopener" aria-label="Developer profile"><img src="https://github.com/mrfazlerabbi.png" alt="mrfazlerabbi"></a>
+</div>
 </body>
 </html>
