@@ -24,7 +24,29 @@ detection, LAN scanning with topology mapping, and one-tap health checks.
 
 | Live | Tools | Speed & BDIX | Settings |
 | :---: | :---: | :---: | :---: |
-| ![Live screen](screenshots/live.png) | ![Tools screen](screenshots/tools.png) | ![Speed & BDIX screen](screenshots/speed-bdix.png) | ![Settings screen](screenshots/settings.png) |
+| ![Live screen](screenshots/live-dark.png) | ![Tools screen](screenshots/tools-dark.png) | ![Speed & BDIX screen](screenshots/speed-bdix-dark.png) | ![Settings screen](screenshots/settings-dark.png) |
+
+### Every tool
+
+| BDIX Tester | Cellular Meter | CGNAT IPv6 | DNS Benchmark |
+| :---: | :---: | :---: | :---: |
+| ![BDIX Tester](screenshots/tools/bdix-tester.png) | ![Cellular Meter](screenshots/tools/cellular-meter.png) | ![CGNAT IPv6](screenshots/tools/cgnat-ipv6.png) | ![DNS Benchmark](screenshots/tools/dns-benchmark.png) |
+
+| DNS Leak | DNS Lookup | Full Health Check | Gaming Ping |
+| :---: | :---: | :---: | :---: |
+| ![DNS Leak](screenshots/tools/dns-leak.png) | ![DNS Lookup](screenshots/tools/dns-lookup.png) | ![Full Health Check](screenshots/tools/full-health-check.png) | ![Gaming Ping](screenshots/tools/gaming-ping.png) |
+
+| LAN Scanner | OUI Lookup | Ping Monitor | Ping Plotter |
+| :---: | :---: | :---: | :---: |
+| ![LAN Scanner](screenshots/tools/lan-scanner.png) | ![OUI Lookup](screenshots/tools/oui-lookup.png) | ![Ping Monitor](screenshots/tools/ping-monitor.png) | ![Ping Plotter](screenshots/tools/ping-plotter.png) |
+
+| Port Scanner | Signal Heatmap | Speed Test | Subnet Calc |
+| :---: | :---: | :---: | :---: |
+| ![Port Scanner](screenshots/tools/port-scanner.png) | ![Signal Heatmap](screenshots/tools/signal-heatmap.png) | ![Speed Test](screenshots/tools/speed-test.png) | ![Subnet Calc](screenshots/tools/subnet-calc.png) |
+
+| Traceroute | Wake On LAN | WHOIS / RDAP | Wi-Fi Analyzer |
+| :---: | :---: | :---: | :---: |
+| ![Traceroute](screenshots/tools/traceroute.png) | ![Wake On LAN](screenshots/tools/wake-on-lan.png) | ![WHOIS / RDAP](screenshots/tools/whois-rdap.png) | ![Wi-Fi Analyzer](screenshots/tools/wifi-analyzer.png) |
 
 ---
 
