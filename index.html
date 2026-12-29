@@ -289,7 +289,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);f
 </div>
 <script>
 (function(){
-  var samples=[],fails=0,tries=0,running=true,timer=null;
+  var samples=[],fails=0,tries=0,running=true,timer=null,warmed=false;
   var nowEl=document.getElementById('pingNow'),avgEl=document.getElementById('pingAvg'),
       jitEl=document.getElementById('pingJitter'),lossEl=document.getElementById('pingLoss'),
       stateEl=document.getElementById('pingState'),line=document.getElementById('pingLine'),
@@ -327,6 +327,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);f
       .then(function(r){
         if(!r.ok)throw new Error('bad');
         var ms=Math.max(1,Math.round(performance.now()-t0));
+        if(!warmed){warmed=true;tries--;nowEl.textContent=ms;stateEl.textContent='Warming up…';conn();return;}
         samples.push(ms); if(samples.length>30)samples.shift();
         nowEl.textContent=ms;
         stateEl.textContent='Live · updated just now';
