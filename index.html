@@ -705,5 +705,22 @@ g.addEventListener('touchend',function(){setTimeout(function(){paused=false},250
 setInterval(function(){if(document.hidden||paused)return;if(g.scrollLeft+g.clientWidth>=g.scrollWidth-10)g.scrollTo({left:0,behavior:'smooth'});else g.scrollBy({left:g.clientWidth*.85,behavior:'smooth'})},4500);
 })();
 </script>
+<style>
+.profilechip{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 7px;border-radius:999px;background:var(--panel);border:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.30);color:var(--text);text-decoration:none;font-weight:700;font-size:.9rem;backdrop-filter:blur(10px)}
+.profilechip img{width:36px;height:36px;border-radius:50%}
+.profilechip small{display:block;font-weight:600;color:var(--muted);font-size:.72rem}
+.chatfab{position:fixed;right:16px;bottom:16px;z-index:60;width:58px;height:58px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(135deg,#2ee682,#38bdf8);box-shadow:0 14px 36px rgba(0,0,0,.32);display:grid;place-items:center;text-decoration:none}
+.chatfab svg{width:30px;height:30px}
+.catwalk{position:fixed;bottom:6px;left:-70px;z-index:55;width:56px;pointer-events:none;animation:catwalk 26s linear infinite}
+.catwalk .tail{transform-origin:8px 34px;animation:tailwag 1.1s ease-in-out infinite alternate}
+.catwalk .leg{animation:legstep .5s ease-in-out infinite alternate}
+@keyframes catwalk{0%{left:-70px}45%{left:calc(100vw - 60px)}50%{left:calc(100vw - 60px);transform:scaleX(-1)}95%{left:-70px;transform:scaleX(-1)}100%{left:-70px;transform:scaleX(1)}}
+@keyframes tailwag{from{transform:rotate(-12deg)}to{transform:rotate(16deg)}}
+@keyframes legstep{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.catwalk{display:none}}
+</style>
+<a class="profilechip" href="https://github.com/mrfazlerabbi" target="_blank" rel="noopener"><img src="https://github.com/mrfazlerabbi.png" alt="mrfazlerabbi"><span>mrfazlerabbi<small>Developer · Ad-free, always</small></span></a>
+<a class="chatfab" href="https://github.com/mrfazlerabbi/netkit-live-android-releases/issues" target="_blank" rel="noopener" aria-label="Chat / report an issue"><svg viewBox="0 0 24 24" fill="none" stroke="#0f1316" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg></a>
+<svg class="catwalk" viewBox="0 0 64 48" aria-hidden="true"><g fill="#2ee682"><path class="tail" d="M10 34 Q2 26 6 16" stroke="#2ee682" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="32" rx="17" ry="10"/><circle cx="47" cy="24" r="9"/><path d="M41 18 L40 10 L47 15 Z"/><path d="M50 16 L54 9 L56 17 Z"/><rect class="leg" x="20" y="39" width="4" height="8" rx="2"/><rect class="leg" x="36" y="39" width="4" height="8" rx="2"/></g><circle cx="50" cy="23" r="1.6" fill="#0f1316"/></svg>
 </body>
 </html>
