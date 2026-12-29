@@ -779,5 +779,13 @@ function onScroll(){if(window.scrollY>300){type()}else{w.classList.remove('show'
 <style>
 .supportwrap{opacity:1 !important;transform:none !important;pointer-events:auto !important}
 </style>
+<style>
+.supportbubble .cat{opacity:0}
+.supportwrap.show .supportbubble .cat{opacity:1}
+#pingBuddy{width:76px;height:86px;filter:drop-shadow(4px 4px 0 rgba(0,0,0,.45))}
+#pingBuddy svg{width:76px;height:86px}
+#pingBuddy .bob{animation:pingStep .45s steps(2) infinite}
+@keyframes pingStep{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+</style>
 </body>
 </html>
