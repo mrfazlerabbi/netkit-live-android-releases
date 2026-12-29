@@ -115,6 +115,16 @@ details{background:var(--surface);border:1px solid var(--line);border-radius:14p
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--muted);margin-top:10px;font-size:.96rem}
 footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* real browser live check */
+.livecheck{background:linear-gradient(180deg,var(--raised),var(--surface));border:1px solid var(--line);border-radius:26px;padding:28px;margin:8px 0 4px}
+.livecheck-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.livecheck h2{font-size:1.55rem}
+.livecheck .note{color:var(--muted);max-width:680px;font-size:.96rem}
+.ping-now{font-family:var(--mono);font-size:2.6rem;line-height:1;color:var(--lime)}
+.ping-now small{font-size:1rem;color:var(--faint)}
+.ping-graph{margin:18px 0 6px;background:rgba(15,19,22,.55);border:1px solid var(--line);border-radius:16px;padding:14px 16px 8px}
+.ping-graph polyline{fill:none;stroke:var(--good);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.livecheck .tiles{margin-top:14px}
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:44px}.hero h1{font-size:2.25rem}}
 @media(max-width:560px){.shots img{width:190px}.tiles{grid-template-columns:repeat(2,1fr)}.node{width:52px}.live-dot{display:none}}
 @media(prefers-reduced-motion:reduce){.live-dot::before,.spark polyline{animation:none}.spark polyline{stroke-dashoffset:0}}
@@ -147,7 +157,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);f
   </div>
 
   <div class="panel" aria-label="Preview of the NetKit Live dashboard">
-    <div class="panel-head"><span class="t">Live dashboard</span><span class="live-dot">Live</span></div>
+    <div class="panel-head"><span class="t">App preview · Live dashboard</span><span class="live-dot">Live</span></div>
     <div class="score-row">
       <div class="ring">
         <svg width="132" height="132" viewBox="0 0 132 132">
@@ -184,6 +194,30 @@ footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);f
     </div>
   </div>
 </header>
+
+<section class="livecheck" id="livecheck" aria-label="Live ping check in your browser">
+  <div class="livecheck-head">
+    <div>
+      <p class="eyebrow">Real check · Right here</p>
+      <h2>Live ping, from your browser</h2>
+      <p class="note">This measures the real round-trip time from your device to this website, updating every two seconds. A browser cannot send true ICMP ping or see your router and Wi-Fi — for gateway ping, Live Path, BDIX and the full toolkit, that is what the app does.</p>
+    </div>
+    <div>
+      <div class="ping-now"><span id="pingNow">—</span> <small>ms</small></div>
+      <button class="btn ghost small" id="pingToggle" type="button" style="margin-top:12px">Pause</button>
+    </div>
+  </div>
+  <div class="ping-graph">
+    <div class="lbl" style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)"><span>Round-trip to this site</span><span id="pingState">Measuring…</span></div>
+    <svg viewBox="0 0 460 72" width="100%" height="64" preserveAspectRatio="none" aria-hidden="true"><polyline id="pingLine" points=""/></svg>
+  </div>
+  <div class="tiles">
+    <div class="tile"><b class="g" id="pingAvg">—</b><span>Average</span></div>
+    <div class="tile"><b class="c" id="pingJitter">—</b><span>Jitter</span></div>
+    <div class="tile"><b class="a" id="pingLoss">—</b><span>Failed</span></div>
+    <div class="tile"><b id="connType">—</b><span>Connection</span></div>
+  </div>
+</section>
 
 <div class="shots">
   <figure><img src="screenshots/live.png" alt="Live dashboard"><figcaption>Live</figcaption></figure>
@@ -239,5 +273,68 @@ footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);f
   <span><a href="https://github.com/mrfazlerabbi/netkit-live-android-releases">GitHub repository</a></span>
 </footer>
 </div>
+<script>
+(function(){
+  var samples=[],fails=0,tries=0,running=true,timer=null;
+  var nowEl=document.getElementById('pingNow'),avgEl=document.getElementById('pingAvg'),
+      jitEl=document.getElementById('pingJitter'),lossEl=document.getElementById('pingLoss'),
+      stateEl=document.getElementById('pingState'),line=document.getElementById('pingLine'),
+      connEl=document.getElementById('connType'),btn=document.getElementById('pingToggle');
+  function conn(){
+    var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+    if(!navigator.onLine){connEl.textContent='Offline';return;}
+    if(c&&(c.effectiveType||c.type)){connEl.textContent=(c.type&&c.type!=='unknown'?c.type:c.effectiveType).toUpperCase();}
+    else{connEl.textContent='Online';}
+  }
+  function draw(){
+    if(samples.length<2){line.setAttribute('points','');return;}
+    var max=Math.max.apply(null,samples.concat([60]))*1.15;
+    var pts=samples.map(function(v,i){
+      var x=(i/(29))*460, y=66-(v/max)*58;
+      return x.toFixed(1)+','+y.toFixed(1);
+    }).join(' ');
+    line.setAttribute('points',pts);
+  }
+  function stats(){
+    if(!samples.length)return;
+    var avg=samples.reduce(function(a,b){return a+b;},0)/samples.length;
+    var jit=0;
+    for(var i=1;i<samples.length;i++){jit+=Math.abs(samples[i]-samples[i-1]);}
+    jit=samples.length>1?jit/(samples.length-1):0;
+    avgEl.textContent=Math.round(avg)+' ms';
+    jitEl.textContent=Math.round(jit)+' ms';
+    lossEl.textContent=tries?Math.round(fails/tries*100)+'%':'—';
+  }
+  function measure(){
+    if(!running||document.hidden){schedule();return;}
+    tries++;
+    var t0=performance.now();
+    fetch('icon.png?ping='+Date.now(),{method:'HEAD',cache:'no-store'})
+      .then(function(r){
+        if(!r.ok)throw new Error('bad');
+        var ms=Math.max(1,Math.round(performance.now()-t0));
+        samples.push(ms); if(samples.length>30)samples.shift();
+        nowEl.textContent=ms;
+        stateEl.textContent='Live · updated just now';
+        draw();stats();conn();
+      })
+      .catch(function(){
+        fails++;stateEl.textContent='Request failed — check connection';
+        stats();conn();
+      })
+      .then(schedule);
+  }
+  function schedule(){ if(running){timer=setTimeout(measure,2000);} }
+  btn.addEventListener('click',function(){
+    running=!running;
+    btn.textContent=running?'Pause':'Resume';
+    stateEl.textContent=running?'Measuring…':'Paused';
+    if(running){measure();}else if(timer){clearTimeout(timer);}
+  });
+  window.addEventListener('online',conn);
+  window.addEventListener('offline',conn);
+  conn();measure();
+})();
+</script>
 </body>
 </html>
