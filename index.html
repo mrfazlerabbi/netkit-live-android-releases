@@ -6,21 +6,30 @@
 <title>NetKit Live — Network Diagnostics for Android</title>
 <meta name="description" content="NetKit Live is a free Android network-diagnostics app: live health score, Live Path, speed & BDIX testing, Wi-Fi spectrum, DNS benchmark, CGNAT check, LAN scanner and more.">
 <link rel="icon" href="icon.png">
+<script>(function(){try{var t=localStorage.getItem('netkit-theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();</script>
 <style>
 :root{
   --bg:#0F1316;--surface:#161B1F;--raised:#1D2429;--high:#262F35;
   --text:#EDF1F4;--muted:#B4BDC4;--faint:#939EA6;
   --lime:#C6F432;--good:#2EE682;--cyan:#38BDF8;--amber:#FFC428;--bad:#FF5A67;
-  --line:#262F36;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --line:#262F36;--inset:rgba(15,19,22,.55);--strip:rgba(15,19,22,.82);--grid:rgba(237,241,244,.035);--shadow:rgba(0,0,0,.45);--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
+html[data-theme="light"]{
+  --bg:#F4F2EC;--surface:#ECE9E1;--raised:#FFFFFF;--high:#E1DDD3;
+  --text:#15171A;--muted:#3E4449;--faint:#565D63;
+  --lime:#0B6B3A;--good:#0E8A49;--cyan:#0369A1;--amber:#946000;--bad:#C92A38;
+  --line:#D8D3C6;--inset:rgba(255,255,255,.65);--strip:rgba(244,242,236,.88);--grid:rgba(21,23,26,.05);--shadow:rgba(60,55,40,.18);
+}
+html[data-theme="light"] .btn{background:#C6F432;border-color:#A8D61F;color:#141A05}
+html[data-theme="light"] .btn.ghost{background:transparent;color:var(--lime);border-color:var(--lime)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   background:
     radial-gradient(900px 480px at 85% -120px,rgba(198,244,50,.10),transparent 60%),
     radial-gradient(700px 420px at -10% 30%,rgba(56,189,248,.07),transparent 60%),
-    linear-gradient(rgba(237,241,244,.035) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(237,241,244,.035) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px),
     var(--bg);
   background-size:auto,auto,44px 44px,44px 44px,auto;
   color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;
@@ -30,7 +39,7 @@ a{color:var(--lime);text-decoration:none}
 .mono{font-family:var(--mono)}
 
 /* status strip, like the app's live header */
-.strip{border-bottom:1px solid var(--line);background:rgba(15,19,22,.82);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+.strip{border-bottom:1px solid var(--line);background:var(--strip);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
 .strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.12rem;color:var(--text)}
 .brand img{width:40px;height:40px;border-radius:10px}
@@ -41,6 +50,8 @@ a{color:var(--lime);text-decoration:none}
 .btn:hover{filter:brightness(1.07)}
 .btn.ghost{background:transparent;color:var(--lime)}
 .btn.small{padding:9px 20px}
+.theme-btn{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.theme-btn:hover{border-color:var(--faint)}
 
 /* hero: words on the left, the app's Live dashboard on the right */
 .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 48px}
@@ -54,7 +65,7 @@ a{color:var(--lime);text-decoration:none}
 .badge b{color:var(--text)}
 
 /* dashboard panel */
-.panel{background:linear-gradient(180deg,var(--raised),var(--surface));border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.panel{background:linear-gradient(180deg,var(--raised),var(--surface));border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:0 30px 60px var(--shadow)}
 .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .panel-head .t{font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
 .score-row{display:flex;align-items:center;gap:22px}
@@ -65,7 +76,7 @@ a{color:var(--lime);text-decoration:none}
 .ring .num span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
 .score-copy h3{font-size:1.15rem;margin-bottom:4px}
 .score-copy p{color:var(--muted);font-size:.94rem}
-.spark{margin:20px 0 6px;background:rgba(15,19,22,.55);border:1px solid var(--line);border-radius:16px;padding:14px 16px 8px}
+.spark{margin:20px 0 6px;background:var(--inset);border:1px solid var(--line);border-radius:16px;padding:14px 16px 8px}
 .spark .lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
 .spark .lbl b{color:var(--good);font-size:.9rem;letter-spacing:0}
 .spark polyline{fill:none;stroke:var(--lime);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:640;stroke-dashoffset:640;animation:draw 2.6s ease forwards}
@@ -82,7 +93,7 @@ a{color:var(--lime);text-decoration:none}
 .node span{font-family:var(--mono);font-size:.74rem;color:var(--faint)}
 .link{flex:1;height:2px;background:linear-gradient(90deg,var(--lime),var(--cyan),var(--amber),var(--good));margin-top:6px;opacity:.65}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
-.tile{background:rgba(15,19,22,.55);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.tile{background:var(--inset);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
 .tile b{display:block;font-family:var(--mono);font-size:1.02rem}
 .tile span{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
 .tile .g{color:var(--good)} .tile .c{color:var(--cyan)} .tile .a{color:var(--amber)}
@@ -98,7 +109,7 @@ h2{font-size:1.85rem;margin-bottom:8px}
 .sub{color:var(--muted);margin-bottom:28px;max-width:700px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}
-.card:hover{border-color:#39454e;transform:translateY(-2px)}
+.card:hover{border-color:var(--faint);transform:translateY(-2px)}
 .card .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .card .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
 .card:nth-child(3n+2) .tag::before{background:var(--cyan)}
@@ -122,7 +133,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);f
 .livecheck .note{color:var(--muted);max-width:680px;font-size:.96rem}
 .ping-now{font-family:var(--mono);font-size:2.6rem;line-height:1;color:var(--lime)}
 .ping-now small{font-size:1rem;color:var(--faint)}
-.ping-graph{margin:18px 0 6px;background:rgba(15,19,22,.55);border:1px solid var(--line);border-radius:16px;padding:14px 16px 8px}
+.ping-graph{margin:18px 0 6px;background:var(--inset);border:1px solid var(--line);border-radius:16px;padding:14px 16px 8px}
 .ping-graph polyline{fill:none;stroke:var(--good);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
 .livecheck .tiles{margin-top:14px}
 @media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:44px}.hero h1{font-size:2.25rem}}
@@ -135,7 +146,10 @@ footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);f
 <div class="strip"><div class="wrap">
   <a class="brand" href="#"><img src="icon.png" alt="NetKit Live icon">NetKit Live</a>
   <span class="live-dot">Signal live</span>
-  <a class="btn small" href="netkit-live.apk">Download</a>
+  <span style="display:flex;gap:10px;align-items:center">
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch colour theme">☀ Light</button>
+    <a class="btn small" href="netkit-live.apk">Download</a>
+  </span>
 </div></div>
 
 <div class="wrap">
@@ -161,8 +175,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);f
     <div class="score-row">
       <div class="ring">
         <svg width="132" height="132" viewBox="0 0 132 132">
-          <circle cx="66" cy="66" r="56" fill="none" stroke="#262F35" stroke-width="11"/>
-          <circle cx="66" cy="66" r="56" fill="none" stroke="#C6F432" stroke-width="11" stroke-linecap="round" stroke-dasharray="351.8" stroke-dashoffset="28"/>
+          <circle cx="66" cy="66" r="56" fill="none" style="stroke:var(--line)" stroke-width="11"/>
+          <circle cx="66" cy="66" r="56" fill="none" style="stroke:var(--lime)" stroke-width="11" stroke-linecap="round" stroke-dasharray="351.8" stroke-dashoffset="28"/>
         </svg>
         <div class="num"><b>92</b><span>Health · A</span></div>
       </div>
@@ -334,6 +348,19 @@ footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);f
   window.addEventListener('online',conn);
   window.addEventListener('offline',conn);
   conn();measure();
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  function label(){btn.textContent=document.documentElement.getAttribute('data-theme')==='light'?'🌙 Dark':'☀ Light';}
+  btn.addEventListener('click',function(){
+    var next=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('netkit-theme',next);}catch(e){}
+    label();
+  });
+  label();
 })();
 </script>
 </body>
