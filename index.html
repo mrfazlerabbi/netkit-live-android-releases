@@ -697,8 +697,6 @@ function upd(){var idx=Math.round(g.scrollLeft/g.clientWidth);Array.prototype.fo
 g.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
 document.querySelector('.slbtn.prev').onclick=function(){g.scrollBy({left:-g.clientWidth*.85,behavior:'smooth'})};
 document.querySelector('.slbtn.next').onclick=function(){g.scrollBy({left:g.clientWidth*.85,behavior:'smooth'})};
-var auto=setInterval(function(){if(document.hidden)return;if(g.scrollLeft+g.clientWidth>=g.scrollWidth-10)g.scrollTo({left:0,behavior:'smooth'});else g.scrollBy({left:g.clientWidth*.85,behavior:'smooth'})},4500);
-g.addEventListener('pointerdown',function(){clearInterval(auto)},{once:true});
 })();
 </script>
 </body>
