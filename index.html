@@ -776,5 +776,8 @@ function type(){w.classList.add('show');if(done)return;done=true;var span=docume
 Array.prototype.slice.call(b.childNodes).forEach(function(n){if(n.nodeType==3)n.remove()});
 function onScroll(){if(window.scrollY>300){type()}else{w.classList.remove('show')}}window.addEventListener('scroll',onScroll,{passive:true});onScroll();})();
 </script>
+<style>
+.supportwrap{opacity:1 !important;transform:none !important;pointer-events:auto !important}
+</style>
 </body>
 </html>
