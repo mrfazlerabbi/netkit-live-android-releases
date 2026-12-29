@@ -446,29 +446,6 @@ details{background:linear-gradient(160deg,var(--raised),var(--surface) 60%)}
 <span>Live Path</span><span>Ping &amp; Jitter</span><span>Speed &amp; BDIX</span><span>Wi-Fi Spectrum</span><span>DNS Suite</span><span>CGNAT Check</span><span>LAN Scanner</span><span>Traceroute</span><span>Heatmap</span><span>Wake-on-LAN</span>
 </div></div>
 
-<section class="livecheck" id="livecheck" aria-label="Live ping check in your browser">
-  <div class="livecheck-head">
-    <div>
-      <p class="eyebrow">Real check · Right here</p>
-      <h2>Live ping, from your browser</h2>
-      <p class="note">This measures the real round-trip time from your device to this website, updating every two seconds. A browser cannot send true ICMP ping or see your router and Wi-Fi — for gateway ping, Live Path, BDIX and the full toolkit, that is what the app does.</p>
-    </div>
-    <div>
-      <div class="ping-now"><span id="pingNow">—</span> <small>ms</small></div>
-      <button class="btn ghost small" id="pingToggle" type="button" style="margin-top:12px">Pause</button>
-    </div>
-  </div>
-  <div class="ping-graph">
-    <div class="lbl" style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)"><span>Round-trip to this site</span><span id="pingState">Measuring…</span></div>
-    <svg viewBox="0 0 460 72" width="100%" height="64" preserveAspectRatio="none" aria-hidden="true"><polyline id="pingLine" points=""/></svg>
-  </div>
-  <div class="tiles">
-    <div class="tile"><b class="g" id="pingAvg">—</b><span>Average</span></div>
-    <div class="tile"><b class="c" id="pingJitter">—</b><span>Jitter</span></div>
-    <div class="tile"><b class="a" id="pingLoss">—</b><span>Failed</span></div>
-    <div class="tile"><b id="connType">—</b><span>Connection</span></div>
-  </div>
-</section>
 
 <div class="shots-head">
   <div>
@@ -547,70 +524,6 @@ details{background:linear-gradient(160deg,var(--raised),var(--surface) 60%)}
   <span><a href="https://github.com/mrfazlerabbi/netkit-live-android-releases">GitHub repository</a></span>
 </footer>
 </div>
-<script>
-(function(){
-  var samples=[],fails=0,tries=0,running=true,timer=null,warmed=false;
-  var nowEl=document.getElementById('pingNow'),avgEl=document.getElementById('pingAvg'),
-      jitEl=document.getElementById('pingJitter'),lossEl=document.getElementById('pingLoss'),
-      stateEl=document.getElementById('pingState'),line=document.getElementById('pingLine'),
-      connEl=document.getElementById('connType'),btn=document.getElementById('pingToggle');
-  function conn(){
-    var c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
-    if(!navigator.onLine){connEl.textContent='Offline';return;}
-    if(c&&(c.effectiveType||c.type)){connEl.textContent=(c.type&&c.type!=='unknown'?c.type:c.effectiveType).toUpperCase();}
-    else{connEl.textContent='Online';}
-  }
-  function draw(){
-    if(samples.length<2){line.setAttribute('points','');return;}
-    var max=Math.max.apply(null,samples.concat([60]))*1.15;
-    var pts=samples.map(function(v,i){
-      var x=(i/(29))*460, y=66-(v/max)*58;
-      return x.toFixed(1)+','+y.toFixed(1);
-    }).join(' ');
-    line.setAttribute('points',pts);
-  }
-  function stats(){
-    if(!samples.length)return;
-    var avg=samples.reduce(function(a,b){return a+b;},0)/samples.length;
-    var jit=0;
-    for(var i=1;i<samples.length;i++){jit+=Math.abs(samples[i]-samples[i-1]);}
-    jit=samples.length>1?jit/(samples.length-1):0;
-    avgEl.textContent=Math.round(avg)+' ms';
-    jitEl.textContent=Math.round(jit)+' ms';
-    lossEl.textContent=tries?Math.round(fails/tries*100)+'%':'—';
-  }
-  function measure(){
-    if(!running||document.hidden){schedule();return;}
-    tries++;
-    var t0=performance.now();
-    fetch('icon.png?ping='+Date.now(),{method:'HEAD',cache:'no-store'})
-      .then(function(r){
-        if(!r.ok)throw new Error('bad');
-        var ms=Math.max(1,Math.round(performance.now()-t0));
-        if(!warmed){warmed=true;tries--;nowEl.textContent=ms;stateEl.textContent='Warming up…';conn();return;}
-        samples.push(ms); if(samples.length>30)samples.shift();
-        nowEl.textContent=ms;
-        stateEl.textContent='Live · updated just now';
-        draw();stats();conn();
-      })
-      .catch(function(){
-        fails++;stateEl.textContent='Request failed — check connection';
-        stats();conn();
-      })
-      .then(schedule);
-  }
-  function schedule(){ if(running){timer=setTimeout(measure,2000);} }
-  btn.addEventListener('click',function(){
-    running=!running;
-    btn.textContent=running?'Pause':'Resume';
-    stateEl.textContent=running?'Measuring…':'Paused';
-    if(running){measure();}else if(timer){clearTimeout(timer);}
-  });
-  window.addEventListener('online',conn);
-  window.addEventListener('offline',conn);
-  conn();measure();
-})();
-</script>
 <script>
 (function(){
   var btn=document.getElementById('themeToggle');
@@ -713,7 +626,7 @@ window.addEventListener('load',function(){
     requestAnimationFrame(raf);
     if(window.ScrollTrigger){lenis.on('scroll',ScrollTrigger.update);}
   }
-  var els=document.querySelectorAll('.livecheck,.shots-head,.shot,.card,.download,.faq details,.panel');
+  var els=document.querySelectorAll('.shots-head,.shot,.card,.download,.faq details,.panel');
   if(!reduced&&window.gsap&&window.ScrollTrigger){
     gsap.registerPlugin(ScrollTrigger);
     els.forEach(function(el){
