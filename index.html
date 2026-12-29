@@ -4,97 +4,214 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NetKit Live — Network Diagnostics for Android</title>
-<meta name="description" content="NetKit Live is a free Android network-diagnostics app: live health score, speed & BDIX testing, Wi-Fi spectrum, DNS benchmark, CGNAT check, LAN scanner and more.">
+<meta name="description" content="NetKit Live is a free Android network-diagnostics app: live health score, Live Path, speed & BDIX testing, Wi-Fi spectrum, DNS benchmark, CGNAT check, LAN scanner and more.">
 <link rel="icon" href="icon.png">
 <style>
-:root{--bg:#0F1316;--surface:#161B1F;--raised:#1D2429;--text:#EDF1F4;--muted:#B4BDC4;--lime:#C6F432;--line:#262F36}
+:root{
+  --bg:#0F1316;--surface:#161B1F;--raised:#1D2429;--high:#262F35;
+  --text:#EDF1F4;--muted:#B4BDC4;--faint:#939EA6;
+  --lime:#C6F432;--good:#2EE682;--cyan:#38BDF8;--amber:#FFC428;--bad:#FF5A67;
+  --line:#262F36;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 480px at 85% -120px,rgba(198,244,50,.10),transparent 60%),
+    radial-gradient(700px 420px at -10% 30%,rgba(56,189,248,.07),transparent 60%),
+    linear-gradient(rgba(237,241,244,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(237,241,244,.035) 1px,transparent 1px),
+    var(--bg);
+  background-size:auto,auto,44px 44px,44px 44px,auto;
+  color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;
+}
 a{color:var(--lime);text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
-.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.15rem;color:var(--text)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:var(--mono)}
+
+/* status strip, like the app's live header */
+.strip{border-bottom:1px solid var(--line);background:rgba(15,19,22,.82);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10}
+.strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.12rem;color:var(--text)}
 .brand img{width:40px;height:40px;border-radius:10px}
+.live-dot{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;color:var(--good);text-transform:uppercase}
+.live-dot::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(46,230,130,.55);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(46,230,130,0)}100%{box-shadow:0 0 0 0 rgba(46,230,130,0)}}
 .btn{display:inline-block;background:var(--lime);color:#141A05;font-weight:700;padding:12px 26px;border-radius:999px;border:1px solid var(--lime)}
 .btn:hover{filter:brightness(1.07)}
 .btn.ghost{background:transparent;color:var(--lime)}
-.hero{text-align:center;padding:64px 0 40px}
-.hero img.icon{width:112px;height:112px;border-radius:26px;margin-bottom:22px}
-.hero h1{font-size:2.6rem;line-height:1.15;margin-bottom:14px}
+.btn.small{padding:9px 20px}
+
+/* hero: words on the left, the app's Live dashboard on the right */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 48px}
+.eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);margin-bottom:16px}
+.hero h1{font-size:2.9rem;line-height:1.12;margin-bottom:16px}
 .hero h1 span{color:var(--lime)}
-.hero p{color:var(--muted);max-width:640px;margin:0 auto 28px;font-size:1.08rem}
-.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.hero p.lead{color:var(--muted);font-size:1.1rem;max-width:560px;margin-bottom:28px}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .badge{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--muted)}
 .badge b{color:var(--text)}
-.shots{display:flex;gap:18px;overflow-x:auto;padding:34px 4px;scroll-snap-type:x mandatory}
+
+/* dashboard panel */
+.panel{background:linear-gradient(180deg,var(--raised),var(--surface));border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.panel-head .t{font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.score-row{display:flex;align-items:center;gap:22px}
+.ring{position:relative;width:132px;height:132px;flex:0 0 auto}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .num b{font-size:2.2rem;line-height:1;font-family:var(--mono)}
+.ring .num span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.score-copy h3{font-size:1.15rem;margin-bottom:4px}
+.score-copy p{color:var(--muted);font-size:.94rem}
+.spark{margin:20px 0 6px;background:rgba(15,19,22,.55);border:1px solid var(--line);border-radius:16px;padding:14px 16px 8px}
+.spark .lbl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
+.spark .lbl b{color:var(--good);font-size:.9rem;letter-spacing:0}
+.spark polyline{fill:none;stroke:var(--lime);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:640;stroke-dashoffset:640;animation:draw 2.6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.path{margin-top:16px}
+.path .lbl{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.nodes{display:flex;align-items:flex-start}
+.node{flex:0 0 auto;text-align:center;width:64px}
+.node .dot{width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--lime);margin:0 auto 7px;position:relative;z-index:1}
+.node:nth-child(3) .dot{border-color:var(--cyan)}
+.node:nth-child(5) .dot{border-color:var(--amber)}
+.node:nth-child(7) .dot{border-color:var(--good)}
+.node b{display:block;font-size:.82rem;line-height:1.25}
+.node span{font-family:var(--mono);font-size:.74rem;color:var(--faint)}
+.link{flex:1;height:2px;background:linear-gradient(90deg,var(--lime),var(--cyan),var(--amber),var(--good));margin-top:6px;opacity:.65}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.tile{background:rgba(15,19,22,.55);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.tile b{display:block;font-family:var(--mono);font-size:1.02rem}
+.tile span{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.tile .g{color:var(--good)} .tile .c{color:var(--cyan)} .tile .a{color:var(--amber)}
+
+/* screenshots */
+.shots{display:flex;gap:18px;overflow-x:auto;padding:30px 4px 38px;scroll-snap-type:x mandatory}
 .shots figure{flex:0 0 auto;scroll-snap-align:center;text-align:center}
 .shots img{width:230px;border-radius:22px;border:1px solid var(--line);background:var(--surface)}
-.shots figcaption{color:var(--muted);font-size:.9rem;margin-top:10px}
+.shots figcaption{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:10px}
+
 section{padding:48px 0}
-h2{font-size:1.8rem;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:28px;max-width:680px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
-.card h3{font-size:1.05rem;margin-bottom:8px}
-.card h3::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lime);margin-right:9px}
+h2{font-size:1.85rem;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px;max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#39454e;transform:translateY(-2px)}
+.card .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.card .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.card:nth-child(3n+2) .tag::before{background:var(--cyan)}
+.card:nth-child(3n) .tag::before{background:var(--amber)}
+.card h3{font-size:1.06rem;margin-bottom:8px}
 .card p{color:var(--muted);font-size:.95rem}
-.download{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:40px 28px;text-align:center}
+
+.download{background:linear-gradient(180deg,var(--raised),var(--surface));border:1px solid var(--line);border-radius:26px;padding:44px 28px;text-align:center;position:relative;overflow:hidden}
+.download::before{content:"";position:absolute;inset:auto -20% -70% -20%;height:220px;background:radial-gradient(closest-side,rgba(198,244,50,.16),transparent);pointer-events:none}
 .download p{color:var(--muted);margin:10px auto 24px;max-width:560px}
-.facts{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:.92rem}
-.facts b{color:var(--text);display:block;font-size:1.05rem}
+.facts{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:.92rem;position:relative}
+.facts b{color:var(--text);display:block;font-size:1.05rem;font-family:var(--mono)}
 details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
 summary{cursor:pointer;font-weight:600}
 details p{color:var(--muted);margin-top:10px;font-size:.96rem}
-footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:560px){.hero h1{font-size:2rem}.shots img{width:190px}}
+footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:44px}.hero h1{font-size:2.25rem}}
+@media(max-width:560px){.shots img{width:190px}.tiles{grid-template-columns:repeat(2,1fr)}.node{width:52px}.live-dot{display:none}}
+@media(prefers-reduced-motion:reduce){.live-dot::before,.spark polyline{animation:none}.spark polyline{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav>
-  <a class="brand" href="#"><img src="icon.png" alt="NetKit Live icon">NetKit Live</a>
-  <a class="btn" href="netkit-live.apk">Download</a>
-</nav>
 
+<div class="strip"><div class="wrap">
+  <a class="brand" href="#"><img src="icon.png" alt="NetKit Live icon">NetKit Live</a>
+  <span class="live-dot">Signal live</span>
+  <a class="btn small" href="netkit-live.apk">Download</a>
+</div></div>
+
+<div class="wrap">
 <header class="hero">
-  <img class="icon" src="icon.png" alt="NetKit Live app icon">
-  <h1>Your network, <span>live and honest.</span></h1>
-  <p>NetKit Live is a free Android network-diagnostics app — a real-time connection monitor plus a full toolkit: speed &amp; BDIX testing, Wi-Fi spectrum analysis, DNS benchmarking, CGNAT detection, LAN scanning and one-tap health checks.</p>
-  <a class="btn" href="netkit-live.apk">Download APK</a>
-  <a class="btn ghost" href="#features">See features</a>
-  <div class="badges">
-    <span class="badge">Version <b>2.0</b></span>
-    <span class="badge">Android <b>8.0+</b></span>
-    <span class="badge"><b>Free</b> · No ads</span>
-    <span class="badge">Direct download, <b>no waiting</b></span>
+  <div>
+    <p class="eyebrow">Network diagnostics · Android</p>
+    <h1>Your network, <span>live and honest.</span></h1>
+    <p class="lead">NetKit Live watches your connection the way the app shows it — health score, Live Path, latency — and packs a full toolkit behind it: speed &amp; BDIX testing, Wi-Fi spectrum, DNS benchmark, CGNAT check and LAN scanning.</p>
+    <div class="actions">
+      <a class="btn" href="netkit-live.apk">Download APK</a>
+      <a class="btn ghost" href="#features">See the toolkit</a>
+    </div>
+    <div class="badges">
+      <span class="badge">Version <b>2.0</b></span>
+      <span class="badge">Android <b>8.0+</b></span>
+      <span class="badge"><b>Free</b> · No ads</span>
+      <span class="badge">Direct download, <b>no waiting</b></span>
+    </div>
+  </div>
+
+  <div class="panel" aria-label="Preview of the NetKit Live dashboard">
+    <div class="panel-head"><span class="t">Live dashboard</span><span class="live-dot">Live</span></div>
+    <div class="score-row">
+      <div class="ring">
+        <svg width="132" height="132" viewBox="0 0 132 132">
+          <circle cx="66" cy="66" r="56" fill="none" stroke="#262F35" stroke-width="11"/>
+          <circle cx="66" cy="66" r="56" fill="none" stroke="#C6F432" stroke-width="11" stroke-linecap="round" stroke-dasharray="351.8" stroke-dashoffset="28"/>
+        </svg>
+        <div class="num"><b>92</b><span>Health · A</span></div>
+      </div>
+      <div class="score-copy">
+        <h3>Connection looks healthy</h3>
+        <p>One score from latency, jitter, packet loss and DNS response — graded in plain words, not just numbers.</p>
+      </div>
+    </div>
+    <div class="spark">
+      <div class="lbl"><span>Latency · gateway</span><b>12 ms</b></div>
+      <svg viewBox="0 0 460 64" width="100%" height="52" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="0,44 34,40 68,46 102,34 136,38 170,26 204,32 238,20 272,28 306,16 340,24 374,14 408,20 442,12 460,16"/>
+      </svg>
+    </div>
+    <div class="path">
+      <p class="lbl">Live Path</p>
+      <div class="nodes">
+        <div class="node"><div class="dot"></div><b>Phone</b><span>—</span></div><div class="link"></div>
+        <div class="node"><div class="dot"></div><b>Router</b><span>3 ms</span></div><div class="link"></div>
+        <div class="node"><div class="dot"></div><b>ISP</b><span>9 ms</span></div><div class="link"></div>
+        <div class="node"><div class="dot"></div><b>Internet</b><span>18 ms</span></div>
+      </div>
+    </div>
+    <div class="tiles">
+      <div class="tile"><b class="g">12 ms</b><span>Ping</span></div>
+      <div class="tile"><b class="c">2 ms</b><span>Jitter</span></div>
+      <div class="tile"><b class="g">0%</b><span>Loss</span></div>
+      <div class="tile"><b class="a">21 ms</b><span>DNS</span></div>
+    </div>
   </div>
 </header>
 
 <div class="shots">
-  <figure><img src="screenshots/live.png" alt="Live dashboard"><figcaption>Live dashboard</figcaption></figure>
+  <figure><img src="screenshots/live.png" alt="Live dashboard"><figcaption>Live</figcaption></figure>
   <figure><img src="screenshots/tools.png" alt="Tools"><figcaption>Tools</figcaption></figure>
   <figure><img src="screenshots/speed-bdix.png" alt="Speed and BDIX"><figcaption>Speed &amp; BDIX</figcaption></figure>
   <figure><img src="screenshots/settings.png" alt="Settings"><figcaption>Settings</figcaption></figure>
 </div>
 
 <section id="features">
+  <p class="eyebrow">The toolkit</p>
   <h2>Everything in one toolkit</h2>
   <p class="sub">Built for Bangladeshi home broadband and mobile data alike — from BDIX peering checks to router-room Wi-Fi heatmaps.</p>
   <div class="grid">
-    <div class="card"><h3>Live health score</h3><p>A 0–100 score and grade from latency, jitter, packet loss and DNS response, with a real-time Live Path view from phone to router to internet.</p></div>
-    <div class="card"><h3>Speed &amp; BDIX</h3><p>Multi-CDN download/upload tests with loaded ping (bufferbloat), plus BDIX peering server discovery and latency testing for local ISPs.</p></div>
-    <div class="card"><h3>Wi-Fi spectrum &amp; heatmap</h3><p>Channel analyzer for 2.4 / 5 / 6 GHz with tap-to-inspect access points, and a walk-around signal heatmap for your rooms.</p></div>
-    <div class="card"><h3>DNS suite</h3><p>Resolver latency benchmark, hijack and leak checks, and DNS-over-HTTPS lookup — see which DNS is actually fastest for you.</p></div>
-    <div class="card"><h3>CGNAT &amp; IPv6 checker</h3><p>Find out if your ISP puts you behind carrier-grade NAT (shared IP) and whether your connection is IPv6-ready.</p></div>
-    <div class="card"><h3>LAN scanner &amp; topology</h3><p>Scan your subnet, see devices on an interactive topology map, and identify vendors offline with the built-in MAC/OUI database.</p></div>
-    <div class="card"><h3>Ping &amp; plotter</h3><p>Continuous ICMP plotter, TCP ping monitor and gaming-region latency checks for spotting lag before it ruins a match.</p></div>
-    <div class="card"><h3>More utilities</h3><p>Cellular meter, port scanner, traceroute, WHOIS/RDAP, subnet calculator, Wake-on-LAN and a router admin launcher.</p></div>
-    <div class="card"><h3>Widget &amp; Quick Settings</h3><p>Home-screen widget, Quick Settings tile, app shortcuts and optional threshold alerts — your connection status at a glance.</p></div>
+    <div class="card"><p class="tag">Live</p><h3>Live health score</h3><p>A 0–100 score and grade from latency, jitter, packet loss and DNS response, with a real-time Live Path view from phone to router to internet.</p></div>
+    <div class="card"><p class="tag">Speed</p><h3>Speed &amp; BDIX</h3><p>Multi-CDN download/upload tests with loaded ping (bufferbloat), plus BDIX peering server discovery and latency testing for local ISPs.</p></div>
+    <div class="card"><p class="tag">Wi-Fi</p><h3>Wi-Fi spectrum &amp; heatmap</h3><p>Channel analyzer for 2.4 / 5 / 6 GHz with tap-to-inspect access points, and a walk-around signal heatmap for your rooms.</p></div>
+    <div class="card"><p class="tag">DNS</p><h3>DNS suite</h3><p>Resolver latency benchmark, hijack and leak checks, and DNS-over-HTTPS lookup — see which DNS is actually fastest for you.</p></div>
+    <div class="card"><p class="tag">ISP</p><h3>CGNAT &amp; IPv6 checker</h3><p>Find out if your ISP puts you behind carrier-grade NAT (shared IP) and whether your connection is IPv6-ready.</p></div>
+    <div class="card"><p class="tag">LAN</p><h3>LAN scanner &amp; topology</h3><p>Scan your subnet, see devices on an interactive topology map, and identify vendors offline with the built-in MAC/OUI database.</p></div>
+    <div class="card"><p class="tag">Latency</p><h3>Ping &amp; plotter</h3><p>Continuous ICMP plotter, TCP ping monitor and gaming-region latency checks for spotting lag before it ruins a match.</p></div>
+    <div class="card"><p class="tag">Utilities</p><h3>More utilities</h3><p>Cellular meter, port scanner, traceroute, WHOIS/RDAP, subnet calculator, Wake-on-LAN and a router admin launcher.</p></div>
+    <div class="card"><p class="tag">System</p><h3>Widget &amp; Quick Settings</h3><p>Home-screen widget, Quick Settings tile, app shortcuts and optional threshold alerts — your connection status at a glance.</p></div>
   </div>
 </section>
 
 <section id="download">
   <div class="download">
+    <p class="eyebrow">Direct APK</p>
     <h2>Download NetKit Live v2.0</h2>
     <p>Free, ad-free, direct APK. The download starts only when you tap the button — no countdown, no waiting page.</p>
     <a class="btn" href="netkit-live.apk">Download v2.0</a>
@@ -107,6 +224,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 </section>
 
 <section id="faq">
+  <p class="eyebrow">Before you install</p>
   <h2>Questions</h2>
   <p class="sub">The things people usually ask before installing.</p>
   <details><summary>Is NetKit Live free?</summary><p>Yes — completely free, with no ads and no account needed. Download the APK from this page and install it.</p></details>
