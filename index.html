@@ -697,6 +697,12 @@ function upd(){var idx=Math.round(g.scrollLeft/g.clientWidth);Array.prototype.fo
 g.addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});
 document.querySelector('.slbtn.prev').onclick=function(){g.scrollBy({left:-g.clientWidth*.85,behavior:'smooth'})};
 document.querySelector('.slbtn.next').onclick=function(){g.scrollBy({left:g.clientWidth*.85,behavior:'smooth'})};
+var paused=false;
+g.addEventListener('mouseenter',function(){paused=true});
+g.addEventListener('mouseleave',function(){paused=false});
+g.addEventListener('touchstart',function(){paused=true},{passive:true});
+g.addEventListener('touchend',function(){setTimeout(function(){paused=false},2500)},{passive:true});
+setInterval(function(){if(document.hidden||paused)return;if(g.scrollLeft+g.clientWidth>=g.scrollWidth-10)g.scrollTo({left:0,behavior:'smooth'});else g.scrollBy({left:g.clientWidth*.85,behavior:'smooth'})},4500);
 })();
 </script>
 </body>
