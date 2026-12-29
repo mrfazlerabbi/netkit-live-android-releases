@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetKit Live — Network Diagnostics for Android</title>
+<meta name="description" content="NetKit Live is a free Android network-diagnostics app: live health score, speed & BDIX testing, Wi-Fi spectrum, DNS benchmark, CGNAT check, LAN scanner and more.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#0F1316;--surface:#161B1F;--raised:#1D2429;--text:#EDF1F4;--muted:#B4BDC4;--lime:#C6F432;--line:#262F36}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+a{color:var(--lime);text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.15rem;color:var(--text)}
+.brand img{width:40px;height:40px;border-radius:10px}
+.btn{display:inline-block;background:var(--lime);color:#141A05;font-weight:700;padding:12px 26px;border-radius:999px;border:1px solid var(--lime)}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--lime)}
+.hero{text-align:center;padding:64px 0 40px}
+.hero img.icon{width:112px;height:112px;border-radius:26px;margin-bottom:22px}
+.hero h1{font-size:2.6rem;line-height:1.15;margin-bottom:14px}
+.hero h1 span{color:var(--lime)}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto 28px;font-size:1.08rem}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.badge{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--muted)}
+.badge b{color:var(--text)}
+.shots{display:flex;gap:18px;overflow-x:auto;padding:34px 4px;scroll-snap-type:x mandatory}
+.shots figure{flex:0 0 auto;scroll-snap-align:center;text-align:center}
+.shots img{width:230px;border-radius:22px;border:1px solid var(--line);background:var(--surface)}
+.shots figcaption{color:var(--muted);font-size:.9rem;margin-top:10px}
+section{padding:48px 0}
+h2{font-size:1.8rem;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:1.05rem;margin-bottom:8px}
+.card h3::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--lime);margin-right:9px}
+.card p{color:var(--muted);font-size:.95rem}
+.download{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:40px 28px;text-align:center}
+.download p{color:var(--muted);margin:10px auto 24px;max-width:560px}
+.facts{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:.92rem}
+.facts b{color:var(--text);display:block;font-size:1.05rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-top:10px;font-size:.96rem}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:560px){.hero h1{font-size:2rem}.shots img{width:190px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="brand" href="#"><img src="icon.png" alt="NetKit Live icon">NetKit Live</a>
+  <a class="btn" href="netkit-live.apk">Download</a>
+</nav>
+
+<header class="hero">
+  <img class="icon" src="icon.png" alt="NetKit Live app icon">
+  <h1>Your network, <span>live and honest.</span></h1>
+  <p>NetKit Live is a free Android network-diagnostics app — a real-time connection monitor plus a full toolkit: speed &amp; BDIX testing, Wi-Fi spectrum analysis, DNS benchmarking, CGNAT detection, LAN scanning and one-tap health checks.</p>
+  <a class="btn" href="netkit-live.apk">Download APK</a>
+  <a class="btn ghost" href="#features">See features</a>
+  <div class="badges">
+    <span class="badge">Version <b>2.0</b></span>
+    <span class="badge">Android <b>8.0+</b></span>
+    <span class="badge"><b>Free</b> · No ads</span>
+    <span class="badge">Direct download, <b>no waiting</b></span>
+  </div>
+</header>
+
+<div class="shots">
+  <figure><img src="screenshots/live.png" alt="Live dashboard"><figcaption>Live dashboard</figcaption></figure>
+  <figure><img src="screenshots/tools.png" alt="Tools"><figcaption>Tools</figcaption></figure>
+  <figure><img src="screenshots/speed-bdix.png" alt="Speed and BDIX"><figcaption>Speed &amp; BDIX</figcaption></figure>
+  <figure><img src="screenshots/settings.png" alt="Settings"><figcaption>Settings</figcaption></figure>
+</div>
+
+<section id="features">
+  <h2>Everything in one toolkit</h2>
+  <p class="sub">Built for Bangladeshi home broadband and mobile data alike — from BDIX peering checks to router-room Wi-Fi heatmaps.</p>
+  <div class="grid">
+    <div class="card"><h3>Live health score</h3><p>A 0–100 score and grade from latency, jitter, packet loss and DNS response, with a real-time Live Path view from phone to router to internet.</p></div>
+    <div class="card"><h3>Speed &amp; BDIX</h3><p>Multi-CDN download/upload tests with loaded ping (bufferbloat), plus BDIX peering server discovery and latency testing for local ISPs.</p></div>
+    <div class="card"><h3>Wi-Fi spectrum &amp; heatmap</h3><p>Channel analyzer for 2.4 / 5 / 6 GHz with tap-to-inspect access points, and a walk-around signal heatmap for your rooms.</p></div>
+    <div class="card"><h3>DNS suite</h3><p>Resolver latency benchmark, hijack and leak checks, and DNS-over-HTTPS lookup — see which DNS is actually fastest for you.</p></div>
+    <div class="card"><h3>CGNAT &amp; IPv6 checker</h3><p>Find out if your ISP puts you behind carrier-grade NAT (shared IP) and whether your connection is IPv6-ready.</p></div>
+    <div class="card"><h3>LAN scanner &amp; topology</h3><p>Scan your subnet, see devices on an interactive topology map, and identify vendors offline with the built-in MAC/OUI database.</p></div>
+    <div class="card"><h3>Ping &amp; plotter</h3><p>Continuous ICMP plotter, TCP ping monitor and gaming-region latency checks for spotting lag before it ruins a match.</p></div>
+    <div class="card"><h3>More utilities</h3><p>Cellular meter, port scanner, traceroute, WHOIS/RDAP, subnet calculator, Wake-on-LAN and a router admin launcher.</p></div>
+    <div class="card"><h3>Widget &amp; Quick Settings</h3><p>Home-screen widget, Quick Settings tile, app shortcuts and optional threshold alerts — your connection status at a glance.</p></div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="download">
+    <h2>Download NetKit Live v2.0</h2>
+    <p>Free, ad-free, direct APK. The download starts only when you tap the button — no countdown, no waiting page.</p>
+    <a class="btn" href="netkit-live.apk">Download v2.0</a>
+    <div class="facts">
+      <span><b>2.0</b>Latest version</span>
+      <span><b>Android 8.0+</b>Required</span>
+      <span><b>netkitlive.mrfalcon</b>Package</span>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Questions</h2>
+  <p class="sub">The things people usually ask before installing.</p>
+  <details><summary>Is NetKit Live free?</summary><p>Yes — completely free, with no ads and no account needed. Download the APK from this page and install it.</p></details>
+  <details><summary>Why does it ask for location permission?</summary><p>Android requires location permission to read Wi-Fi details like SSID and nearby access points. It is used only for the Wi-Fi tools on your device.</p></details>
+  <details><summary>What is BDIX testing?</summary><p>BDIX is the Bangladesh Internet Exchange. The BDIX tester finds local peering servers and measures latency to them, which matters for local content speed on Bangladeshi ISPs.</p></details>
+  <details><summary>How do I update the app?</summary><p>Download the newest APK from this page and install it over the existing app — your settings and history stay intact.</p></details>
+  <details><summary>Android says “install from unknown sources”?</summary><p>That is normal for APKs installed outside the Play Store. Allow installs from your browser or file manager once, then install.</p></details>
+</section>
+
+<footer>
+  <span>NetKit Live — network diagnostics for Android.</span>
+  <span><a href="https://github.com/mrfazlerabbi/netkit-live-android-releases">GitHub repository</a></span>
+</footer>
+</div>
+</body>
+</html>
