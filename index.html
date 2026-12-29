@@ -426,6 +426,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 <style>
 .toolshot img{border:none;border-radius:18px;box-shadow:0 14px 34px rgba(0,0,0,.18)}
 </style>
+<style>
+.supportwrap{opacity:1;transform:none;pointer-events:auto}
+.supportbubble{opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .5s ease,transform .5s ease}
+.supportwrap.show .supportbubble{opacity:1;transform:none;pointer-events:auto}
+</style>
 </head>
 
 <body>
