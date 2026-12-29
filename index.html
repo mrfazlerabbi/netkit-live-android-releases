@@ -99,15 +99,26 @@ a{color:var(--lime);text-decoration:none}
 .tile .g{color:var(--good)} .tile .c{color:var(--cyan)} .tile .a{color:var(--amber)}
 
 /* screenshots */
-.shots{display:flex;gap:18px;overflow-x:auto;padding:30px 4px 38px;scroll-snap-type:x mandatory}
-.shots figure{flex:0 0 auto;scroll-snap-align:center;text-align:center}
-.shots img{width:230px;border-radius:22px;border:1px solid var(--line);background:var(--surface)}
-.shots figcaption{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:10px}
-
-section{padding:48px 0}
-h2{font-size:1.85rem;margin-bottom:8px}
-.sub{color:var(--muted);margin-bottom:28px;max-width:700px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+/* screenshots — phone frames */
+.shots-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:26px 0 4px}
+.shots-head h2{font-size:1.55rem}
+.shots-head p{color:var(--muted);max-width:520px}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding:34px 6px 44px}
+.shot{margin:0;text-align:center}
+.shot:nth-child(even){transform:translateY(26px)}
+.phone{position:relative;background:#05070a;border:1px solid var(--line);border-radius:36px;padding:10px;cursor:zoom-in;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 22px 44px var(--shadow)}
+.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:74px;height:20px;background:#05070a;border-radius:999px;z-index:2}
+.phone img{width:100%;display:block;border-radius:27px}
+.phone:hover{transform:translateY(-8px);box-shadow:0 30px 60px var(--shadow),0 0 0 1px var(--lime),0 18px 44px rgba(198,244,50,.16)}
+.shot figcaption{margin-top:16px}
+.shot .num{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;color:var(--lime);text-transform:uppercase}
+.shot .cap{display:block;font-weight:700;margin-top:3px}
+.shot .sub{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}
+.lightbox{position:fixed;inset:0;background:rgba(5,7,10,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:22px}
+.lightbox.open{display:flex}
+.lightbox img{max-height:92vh;max-width:min(92vw,430px);border-radius:28px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lightbox button{position:absolute;top:18px;right:18px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:860px){.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 4px 36px}.shot{flex:0 0 68%;scroll-snap-align:center}.shot:nth-child(even){transform:none}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .2s,transform .2s}
 .card:hover{border-color:var(--faint);transform:translateY(-2px)}
 .card .tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:8px;margin-bottom:10px}
@@ -233,11 +244,34 @@ footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);f
   </div>
 </section>
 
+<div class="shots-head">
+  <div>
+    <p class="eyebrow">Screens</p>
+    <h2>Inside the app</h2>
+  </div>
+  <p>Real screens from NetKit Live. Tap any phone to see it full size.</p>
+</div>
 <div class="shots">
-  <figure><img src="screenshots/live.png" alt="Live dashboard"><figcaption>Live</figcaption></figure>
-  <figure><img src="screenshots/tools.png" alt="Tools"><figcaption>Tools</figcaption></figure>
-  <figure><img src="screenshots/speed-bdix.png" alt="Speed and BDIX"><figcaption>Speed &amp; BDIX</figcaption></figure>
-  <figure><img src="screenshots/settings.png" alt="Settings"><figcaption>Settings</figcaption></figure>
+  <figure class="shot">
+    <div class="phone" data-full="screenshots/live.png"><img src="screenshots/live.png" alt="NetKit Live — Live screen with health score and Live Path" loading="lazy"></div>
+    <figcaption><span class="num">01 · Live</span><span class="cap">Health at a glance</span><span class="sub">Score, Live Path and latency, updating in real time.</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="phone" data-full="screenshots/tools.png"><img src="screenshots/tools.png" alt="NetKit Live — Tools screen" loading="lazy"></div>
+    <figcaption><span class="num">02 · Tools</span><span class="cap">A full toolkit</span><span class="sub">Speed, Wi-Fi, DNS, CGNAT, LAN scan and more.</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="phone" data-full="screenshots/speed-bdix.png"><img src="screenshots/speed-bdix.png" alt="NetKit Live — Speed and BDIX test" loading="lazy"></div>
+    <figcaption><span class="num">03 · Speed &amp; BDIX</span><span class="cap">Honest speed tests</span><span class="sub">Download, upload and BDIX peering, measured live.</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="phone" data-full="screenshots/settings.png"><img src="screenshots/settings.png" alt="NetKit Live — Settings screen" loading="lazy"></div>
+    <figcaption><span class="num">04 · Settings</span><span class="cap">Yours to tune</span><span class="sub">Themes, units and preferences, grouped cleanly.</span></figcaption>
+  </figure>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Screenshot preview">
+  <button type="button" id="lightboxClose">Close ✕</button>
+  <img id="lightboxImg" src="" alt="NetKit Live screenshot, full size">
 </div>
 
 <section id="features">
@@ -362,6 +396,18 @@ footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);f
     label();
   });
   label();
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'),img=document.getElementById('lightboxImg');
+  document.querySelectorAll('.phone').forEach(function(el){
+    el.addEventListener('click',function(){img.src=el.getAttribute('data-full');box.classList.add('open');});
+  });
+  function close(){box.classList.remove('open');img.src='';}
+  document.getElementById('lightboxClose').addEventListener('click',close);
+  box.addEventListener('click',function(e){if(e.target===box)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
 </script>
 </body>
