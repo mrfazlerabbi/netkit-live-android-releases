@@ -284,6 +284,31 @@ html.lenis,html.lenis body{height:auto}
 @media(max-width:860px){.grid{grid-template-columns:1fr 1fr;gap:14px}}
 @media(max-width:560px){.grid{grid-template-columns:1fr;gap:12px}}
 </style>
+
+<style>
+/* professional section rhythm: clear breathing room between every section */
+main section{margin-top:clamp(64px,9vw,104px)}
+main section:first-of-type{margin-top:0}
+.hero{padding-bottom:8px}
+.marquee{margin:44px 0 0}
+.livecheck{margin-top:clamp(40px,6vw,64px)}
+section .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+section .eyebrow::after{content:"";height:1px;flex:0 0 56px;background:linear-gradient(90deg,var(--lime),transparent)}
+section h2{font-size:clamp(1.6rem,3.4vw,2.15rem);line-height:1.15;letter-spacing:-.01em}
+section .sub{color:var(--muted);margin-top:12px;max-width:640px;line-height:1.6}
+.shots-head{margin-top:clamp(64px,9vw,104px)}
+.shots{padding-top:30px}
+#download .download{margin-top:0}
+.faq details:first-of-type{margin-top:26px}
+footer{margin-top:clamp(64px,9vw,96px)}
+@media(max-width:560px){
+  main section{margin-top:56px}
+  .marquee{margin-top:32px}
+  .livecheck{margin-top:36px}
+  footer{margin-top:56px}
+  .shots-head{margin-top:56px}
+}
+</style>
 </head>
 <body>
 
