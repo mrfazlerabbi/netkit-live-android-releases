@@ -763,11 +763,11 @@ setInterval(function(){if(document.hidden||paused)return;if(g.scrollLeft+g.clien
 </style>
 <script>
 (function(){var w=document.querySelector('.supportwrap');var b=document.querySelector('.supportbubble');if(!w||!b)return;var full='Hi! If you love NetKit Live, consider supporting my work!';var cat=b.querySelector('.cat');var done=false;
-function type(){if(done)return;done=true;w.classList.add('show');var span=document.createElement('span');var caret=document.createElement('span');caret.className='caret';b.appendChild(span);b.appendChild(caret);var i=0;var t=setInterval(function(){span.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(t);setTimeout(function(){caret.remove()},1600)}},34)}
+function type(){w.classList.add('show');if(done)return;done=true;var span=document.createElement('span');var caret=document.createElement('span');caret.className='caret';b.appendChild(span);b.appendChild(caret);var i=0;var t=setInterval(function(){span.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(t);setTimeout(function(){caret.remove()},1600)}},34)}
 // remove static text node
 Array.prototype.slice.call(b.childNodes).forEach(function(n){if(n.nodeType==3)n.remove()});
 var target=document.getElementById('tools-gallery')||document.body;
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){type();io.disconnect()}},{threshold:.15});io.observe(target)}else{type()}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){type()}else{w.classList.remove('show')}},{threshold:.15});io.observe(target)}else{type()}
 })();
 </script>
 </body>
