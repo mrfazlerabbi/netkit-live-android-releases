@@ -750,8 +750,25 @@ setInterval(function(){if(document.hidden||paused)return;if(g.scrollLeft+g.clien
 @media(prefers-reduced-motion:reduce){.supportbubble .cat,.supportbubble .heart{animation:none}}
 </style>
 <div class="supportwrap">
-<a class="supportbubble" href="https://github.com/mrfazlerabbi/netkit-live-android-releases" target="_blank" rel="noopener"><img class="cat" src="cat.gif" alt=""><span class="heart">&#10084;</span>Hi! If you love NetKit Live, consider supporting my work!</a>
+<a class="supportbubble" href="https://github.com/mrfazlerabbi/netkit-live-android-releases" target="_blank" rel="noopener"><img class="cat" src="cat.gif" alt="">Hi! If you love NetKit Live, consider supporting my work!</a>
 <a class="profilelogo" href="https://github.com/mrfazlerabbi" target="_blank" rel="noopener" aria-label="Developer profile"><img src="https://github.com/mrfazlerabbi.png" alt="mrfazlerabbi"></a>
 </div>
+<style>
+.supportbubble .cat{width:78px;top:-64px;opacity:0;transition:opacity .6s ease .2s}
+.supportwrap.show .supportbubble .cat{opacity:1}
+.supportwrap{opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.supportwrap.show{opacity:1;transform:none;pointer-events:auto}
+.supportbubble .caret{display:inline-block;width:2px;height:1em;background:#17130c;vertical-align:-2px;margin-left:2px;animation:caret .8s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+</style>
+<script>
+(function(){var w=document.querySelector('.supportwrap');var b=document.querySelector('.supportbubble');if(!w||!b)return;var full='Hi! If you love NetKit Live, consider supporting my work!';var cat=b.querySelector('.cat');var done=false;
+function type(){if(done)return;done=true;w.classList.add('show');var span=document.createElement('span');var caret=document.createElement('span');caret.className='caret';b.appendChild(span);b.appendChild(caret);var i=0;var t=setInterval(function(){span.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(t);setTimeout(function(){caret.remove()},1600)}},34)}
+// remove static text node
+Array.prototype.slice.call(b.childNodes).forEach(function(n){if(n.nodeType==3)n.remove()});
+var target=document.getElementById('tools-gallery')||document.body;
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){type();io.disconnect()}},{threshold:.15});io.observe(target)}else{type()}
+})();
+</script>
 </body>
 </html>
