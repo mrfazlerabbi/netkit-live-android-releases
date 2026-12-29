@@ -250,6 +250,31 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 }
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 </style>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+<style>
+/* butter-smooth pass: transform/opacity only, no paint-heavy effects */
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px}
+body::before{display:none}
+.strip{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+.panel{animation:none;box-shadow:0 12px 28px var(--shadow)}
+.phone{box-shadow:0 10px 22px var(--shadow);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.phone:hover{transform:translateY(-6px);box-shadow:0 14px 28px var(--shadow),0 0 0 1px var(--lime)}
+.card{transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s ease}
+.card:hover{transform:translateY(-4px);box-shadow:none;border-color:var(--lime)}
+.hero h1 .accent{animation:none;background-size:100% 100%}
+.btn::after{display:none}
+.live-dot::before{animation:dotPulse 1.8s ease-in-out infinite;box-shadow:none}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.65}}
+.path .node .dot{animation:dotPulse 2s ease-in-out infinite;box-shadow:none}
+.marquee-track{will-change:transform}
+.marquee.paused .marquee-track{animation-play-state:paused}
+.reveal{opacity:1;transform:none;transition:none}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+</style>
 </head>
 <body>
 
@@ -551,7 +576,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   var mx=innerWidth-120,my=innerHeight-160,x=mx,y=my,vx=0,lastMove=Date.now(),lastX=mx,lastY=my,moodUntil=0,pop=0;
   var MOUTHS={idle:'M28 45 Q33 49 38 45',happy:'M26 43 Q33 52 40 43',wow:'M30 44 Q33 51 36 44',sleepy:'M29 46 Q33 44 37 46'};
   function setMood(m,ms){mouth.setAttribute('d',MOUTHS[m]);moodUntil=Date.now()+(ms||900);}
-  addEventListener('mousemove',function(e){
+  addEventListener('mousemove',function(e){wake();
     var dx=e.clientX-lastX,dy=e.clientY-lastY,speed=Math.hypot(dx,dy);
     lastX=mx=e.clientX;lastY=my=e.clientY;lastMove=Date.now();
     buddy.classList.remove('sleepy');
@@ -559,10 +584,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     var a=Math.atan2(dy,dx),px=Math.cos(a)*1.6,py=Math.sin(a)*1.6;
     pupils.forEach(function(pu){pu.setAttribute('transform','translate('+px.toFixed(1)+' '+py.toFixed(1)+')');});
   },{passive:true});
-  addEventListener('scroll',function(){lastMove=Date.now();buddy.classList.remove('sleepy');setMood('wow',800);},{passive:true});
-  addEventListener('click',function(){pop=1;setMood('happy',900);},{passive:true});
+  addEventListener('scroll',function(){wake();lastMove=Date.now();buddy.classList.remove('sleepy');setMood('wow',800);},{passive:true});
+  addEventListener('click',function(){wake();pop=1;setMood('happy',900);},{passive:true});
   setInterval(function(){buddy.classList.add('blink');setTimeout(function(){buddy.classList.remove('blink');},140);},3400);
-  (function loop(){
+  var running=false;
+  function wake(){if(!running){running=true;requestAnimationFrame(loop);}}
+  function loop(){
     var tx=mx+26,ty=my+30;
     vx=(tx-x)*0.085;x+=vx;y+=(ty-y)*0.085;
     var tilt=Math.max(-14,Math.min(14,vx*1.4));
@@ -573,20 +600,35 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     }else if(Date.now()>moodUntil&&!buddy.classList.contains('sleepy')){
       mouth.setAttribute('d',MOUTHS.idle);
     }
-    requestAnimationFrame(loop);
-  })();
+    if(Math.abs(tx-x)>0.4||Math.abs(ty-y)>0.4||pop>0.01||Date.now()-lastMove<6500){requestAnimationFrame(loop);}
+    else{running=false;}
+  }
+  wake();
 })();
 </script>
 <script>
-(function(){
+window.addEventListener('load',function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var touch=window.matchMedia('(hover: none)').matches;
+  if(!reduced&&!touch&&window.Lenis){
+    var lenis=new Lenis({duration:1.15,smoothWheel:true});
+    function raf(t){lenis.raf(t);requestAnimationFrame(raf);}
+    requestAnimationFrame(raf);
+    if(window.ScrollTrigger){lenis.on('scroll',ScrollTrigger.update);}
+  }
   var els=document.querySelectorAll('.livecheck,.shots-head,.shot,.card,.download,.faq details,.panel');
-  els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=((i%4)*90)+'ms';});
-  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in');});return;}
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
-  },{threshold:.12});
-  els.forEach(function(el){io.observe(el);});
-})();
+  if(!reduced&&window.gsap&&window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    els.forEach(function(el){
+      gsap.fromTo(el,{y:26,opacity:0},{y:0,opacity:1,duration:.8,ease:'power3.out',clearProps:'transform',
+        scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+    });
+  }
+  var mq=document.querySelector('.marquee');
+  if(mq&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(en){mq.classList.toggle('paused',!en[0].isIntersecting);}).observe(mq);
+  }
+});
 </script>
 </body>
 </html>
