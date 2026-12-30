@@ -625,21 +625,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 </script>
 
 <div id="pingBuddy" aria-hidden="true">
-<svg viewBox="0 0 66 80" width="66" height="80">
+<svg viewBox="0 0 48 48" width="48" height="48">
   <g class="bob">
-    <path d="M15 40 q-10 2 -7 12 q1 5 6 4" fill="none" stroke="#101418" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M51 40 q10 2 7 12 q-1 5 -6 4" fill="none" stroke="#101418" stroke-width="3.2" stroke-linecap="round"/>
-    <circle cx="33" cy="33" r="25" fill="#ffc400"/>
-    <ellipse cx="24" cy="20" rx="9" ry="5" fill="#ffd94d" opacity=".8"/>
-    <path d="M18 24 q2 -3 5 -2 M43 22 q3 -1 5 2" fill="none" stroke="#101418" stroke-width="2.4" stroke-linecap="round"/>
-    <g class="eye"><path d="M19 31 q4 -6 9 0" fill="none" stroke="#101418" stroke-width="2.8" stroke-linecap="round"/><circle class="pupil" cx="23.5" cy="34" r="1.7" fill="#101418"/></g>
-    <g class="eye"><path d="M38 31 q4 -6 9 0" fill="none" stroke="#101418" stroke-width="2.8" stroke-linecap="round"/><circle class="pupil" cx="42.5" cy="34" r="1.7" fill="#101418"/></g>
-    <circle cx="18" cy="40" r="3.2" fill="#ff9d5c" opacity=".7"/><circle cx="48" cy="40" r="3.2" fill="#ff9d5c" opacity=".7"/>
-    <path class="mouth" d="M28 40 Q33 45 38 40" fill="none" stroke="#101418" stroke-width="2.8" stroke-linecap="round"/>
-    <path d="M33 46 l-3.5 4.5 L33 60 l3.5 -9.5 Z" fill="#101418"/>
-    <path d="M27 58 v9 M39 58 v9" stroke="#101418" stroke-width="3.2" stroke-linecap="round"/>
-    <ellipse cx="24.5" cy="69" rx="5.5" ry="2.8" fill="#101418"/><ellipse cx="41.5" cy="69" rx="5.5" ry="2.8" fill="#101418"/>
-    <text class="zzz" x="52" y="18" font-size="11">z</text>
+    <circle cx="24" cy="24" r="18" fill="none" stroke="#b6f09c" stroke-width="1.6" opacity=".45"/>
+    <circle cx="24" cy="24" r="11" fill="none" stroke="#b6f09c" stroke-width="1.6" opacity=".7"/>
+    <circle cx="24" cy="24" r="4.5" fill="#b6f09c"/>
+    <circle class="antenna-dot" cx="24" cy="6" r="2.6" fill="#7ee787"/>
+    <circle cx="40" cy="32" r="2.2" fill="#7ee787"/><circle cx="10" cy="34" r="2.2" fill="#7ee787"/>
+    <g class="eye"><circle class="pupil" cx="24" cy="24" r="1.6" fill="#101418"/></g>
+    <path class="mouth" d="M21 28 Q24 30 27 28" fill="none" stroke="#101418" stroke-width="1.4" stroke-linecap="round"/>
+    <text class="zzz" x="36" y="14" font-size="9">z</text>
   </g>
 </svg>
 </div>
@@ -796,6 +791,12 @@ function onScroll(){if(window.scrollY>300){type()}else{w.classList.remove('show'
 <style>
 .supportbubble{opacity:0 !important;transform:translateY(16px) !important;pointer-events:none !important}
 .supportwrap.show .supportbubble{opacity:1 !important;transform:none !important;pointer-events:auto !important}
+</style>
+<style>
+#pingBuddy{width:48px;height:48px;filter:drop-shadow(0 6px 14px rgba(182,240,156,.35))}
+#pingBuddy svg{width:48px;height:48px}
+#pingBuddy .bob{animation:signalPulse 2.2s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes signalPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:1}}
 </style>
 </body>
 </html>
