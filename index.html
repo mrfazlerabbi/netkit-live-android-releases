@@ -486,10 +486,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <div class="path">
       <p class="lbl">Live Path</p>
       <div class="nodes">
-        <div class="node"><div class="dot"></div><b>Phone</b><span>—</span></div><div class="link"></div>
-        <div class="node"><div class="dot"></div><b>Router</b><span>3 ms</span></div><div class="link"></div>
-        <div class="node"><div class="dot"></div><b>ISP</b><span>9 ms</span></div><div class="link"></div>
-        <div class="node"><div class="dot"></div><b>Internet</b><span>18 ms</span></div>
+        <div class="node"><div class="dot nodeicon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><b>Phone</b><span>—</span></div><div class="link"></div>
+        <div class="node"><div class="dot nodeicon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 14V6M17 14V6M7 17h.01M11 17h.01"/></svg></div><b>Router</b><span>3 ms</span></div><div class="link"></div>
+        <div class="node"><div class="dot nodeicon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V8l8-5 8 5v12"/><path d="M9 20v-6h6v6"/></svg></div><b>ISP</b><span>9 ms</span></div><div class="link"></div>
+        <div class="node"><div class="dot nodeicon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><b>Internet</b><span>18 ms</span></div>
       </div>
     </div>
     <div class="tiles">
@@ -794,6 +794,9 @@ body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wi
 a,button{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='12' fill='none' stroke='%237ee787' stroke-width='2.5'/%3E%3Ccircle cx='14' cy='14' r='5' fill='%237ee787'/%3E%3C/svg%3E") 14 14,pointer}
 }
 @media(hover:none){#pingBuddy{display:none}}
+</style>
+<style>
+.node .nodeicon{width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--lime);background:var(--inset)}
 </style>
 </body>
 </html>
