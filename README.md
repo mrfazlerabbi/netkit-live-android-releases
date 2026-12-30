@@ -20,7 +20,12 @@ detection, LAN scanning with topology mapping, and one-tap health checks.
 
 ---
 
-![NetKit Live — Signal, Paper and AMOLED themes](banner.png)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="banner-paper.png">
+  <img alt="NetKit Live — Signal, Paper and AMOLED themes" src="banner-signal.png" width="100%">
+</picture>
+
+![NetKit Live AMOLED theme](banner-amoled.png)
 
 ## Features
 
