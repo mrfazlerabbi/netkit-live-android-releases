@@ -1107,5 +1107,14 @@ html[data-theme="light"] .shots::after{background:radial-gradient(ellipse at 50%
   .hero .shots::before{width:92vw;height:340px}
 }
 </style>
+<style>
+/* Hero fan fit fix for ~1341px windows */
+.hero>*{min-width:0}
+.hero .shots{max-width:100%;padding:28px 0 20px}
+.hero .shot{flex:0 1 156px;margin:0 -19px;min-width:0}
+.hero .phone img{width:100%}
+@media(max-width:1400px){.hero .shot{flex-basis:146px;margin:0 -18px}}
+@media(max-width:640px){.hero .shot{flex:0 0 31vw;margin:0 -3.5vw}}
+</style>
 </body>
 </html>
