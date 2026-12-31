@@ -1076,8 +1076,8 @@ html[data-theme="light"] .shots::after{background:radial-gradient(ellipse at 50%
         var r=shots.getBoundingClientRect();
         var px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
         phones.forEach(function(ph,k){
-          var f=[-1,0.55,1][k]||0;
-          ph.style.translate=(px*16*f)+'px '+(py*10)+'px';
+          var f=[-0.8,0.35,0.45][k]||0;
+          ph.style.translate=(px*12*f)+'px '+(py*8)+'px';
         });
       });
     });
@@ -1191,6 +1191,18 @@ summary{font-weight:700;cursor:pointer}
 .download{border-radius:40px;padding:52px 30px}
 /* footer sparse band */
 footer{margin-top:clamp(80px,10vw,120px)}
+</style>
+<style>
+/* Hero fan fully clear of logo + right edge; FAQ centered narrow */
+@media(max-width:1400px){
+  .hero .shots{animation:none;transform:translateX(-88px)}
+  .hero .shot{flex-basis:134px;margin:0 -16px}
+}
+@media(max-width:980px){.hero .shots{transform:none}}
+@media(max-width:640px){.hero .shot{flex:0 0 31vw;margin:0 -3.5vw}}
+#faq{text-align:center;max-width:760px;margin-left:auto;margin-right:auto}
+#faq details{text-align:left}
+#faq .eyebrow{justify-content:center}
 </style>
 </body>
 </html>
